@@ -223,6 +223,20 @@ for rel in "${LINKS[@]}"; do
 done
 if ((backed_up)); then info "saved in ${BACKUP_DIR/#$HOME/~}"; else info "nothing to back up"; fi
 
+# tmux reads ~/.tmux.conf in preference to ~/.config/tmux/tmux.conf, so a stale
+# ~/.tmux.conf would shadow the config this repo manages (and leave tmux on bash).
+if [[ -e $HOME/.tmux.conf || -L $HOME/.tmux.conf ]]; then
+  if [[ -f $HOME/.tmux.conf && ! -L $HOME/.tmux.conf ]]; then
+    mkdir -p "$BACKUP_DIR"
+    mv "$HOME/.tmux.conf" "$BACKUP_DIR/.tmux.conf"
+    info ".tmux.conf (moved to backup so ~/.config/tmux/tmux.conf is used)"
+  else
+    rm -f "$HOME/.tmux.conf"
+    info ".tmux.conf (removed stale symlink)"
+  fi
+  backed_up=1
+fi
+
 # ---------------------------------------------------------------- 2. packages
 mkdir -p "$BINDIR" "$OPT_ROOT"
 export PATH="$BINDIR:$PATH"
