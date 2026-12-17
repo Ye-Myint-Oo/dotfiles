@@ -47,7 +47,7 @@ zinit light jeffreytse/zsh-vi-mode
 zinit snippet OMZP::git
 zinit snippet OMZP::sudo
 # zinit snippet OMZP::tmuxinator
-zinit snippet OMZP::docker
+# zinit snippet OMZP::docker   # requires docker to be installed
 zinit snippet OMZP::command-not-found
 
 # Disable the cursor style feature
@@ -200,7 +200,7 @@ function y() {
 
 # Add the most common personal binary paths located inside the home folder
 # (these directories are only added if they exist)
-pathprepend "$HOME/bin" "$HOME/sbin" "$HOME/.local/bin" "$HOME/local/bin" "$HOME/.bin"
+pathprepend "$HOME/bin" "$HOME/sbin" "$HOME/.local/bin" "$HOME/local/bin" "$HOME/.bin" "$HOME/.opencode/bin"
 
 # Check for the Rust package manager binary install location
 # Link: https://doc.rust-lang.org/cargo/index.html
