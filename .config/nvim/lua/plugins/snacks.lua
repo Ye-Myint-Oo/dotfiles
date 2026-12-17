@@ -28,7 +28,7 @@ return {
           pane = 2,
           section = "terminal",
           -- cmd = "~/.config/nvim/img/ascii-image-converter ~/.config/nvim/img/CodeOpsHQLogoWithLightBackgraung.jpg -c -b --dither",
-          cmd = "~/.config/nvim/img/ascii-image-converter ~/.config/nvim/img/logo.jpg -c -b --dither",
+          cmd = "if command -v ascii-image-converter >/dev/null 2>&1; then ascii-image-converter ~/.config/nvim/img/logo.jpg -c -b --dither -d 40,30; fi",
           random = 10,
           indent = 4,
           height = 30,

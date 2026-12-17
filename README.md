@@ -11,8 +11,8 @@ Read [`bootstrap.sh`](bootstrap.sh) before you run it. It:
 
 1. **backs up** every config it's about to replace to `~/.dotfiles-backup/<date>/` (nothing is deleted),
 2. installs the tools:
-   - macOS: straight from GitHub releases into `~/.local` — **no Homebrew required** (macOS is UNIX; brew is just an optional extra). It installs the Xcode Command Line Tools, then zsh, git, gh, neovim, tmux, fzf, zoxide, bat, ripgrep, fd, lazygit, lsd (and Ghostty + the Hack Nerd Font).
-   - Fedora (`dnf`) / Ubuntu (`apt`): zsh, git, gh, neovim, tmux, fzf, zoxide, bat, ripgrep, fd, lazygit, podman (and Ghostty + the Hack Nerd Font on a desktop),
+   - macOS: straight from GitHub releases into `~/.local` — **no Homebrew required** (macOS is UNIX; brew is just an optional extra). It installs the Xcode Command Line Tools, then zsh, git, gh, neovim, tmux, fzf, zoxide, bat, ripgrep, fd, lazygit, lsd (and Ghostty + the JetBrains Mono Nerd Font).
+   - Fedora (`dnf`) / Ubuntu (`apt`): zsh, git, gh, neovim, tmux, fzf, zoxide, bat, ripgrep, fd, lazygit, podman (and Ghostty + the JetBrains Mono Nerd Font on a desktop),
 3. clones this repo to `~/dotfiles` and links the dev configs (zsh, nvim, tmux, ghostty, kitty, lazygit, yazi, the prompts),
 4. asks which **prompt** you want. All three look exactly the same:
    - **Powerlevel10k** (my prompt; on [very limited support](https://github.com/romkatv/powerlevel10k): no new features, most bugs won't be fixed)

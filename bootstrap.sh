@@ -63,7 +63,7 @@ CodeOps HQ dotfiles: one command, a full developer environment (macOS, Fedora an
   --name "Your Name"                          Git author name
   --email you@example.com                     Git author email
   --yes                                       accept all defaults, ask nothing
-  --no-gui                                    skip Ghostty and the Hack Nerd Font
+  --no-gui                                    skip Ghostty and the JetBrains Mono Nerd Font
 EOF
 }
 
@@ -329,6 +329,26 @@ else
   info "zsh, git, gh, neovim, tmux, fzf, zoxide, bat, ripgrep, fd, lazygit, podman"
 fi
 
+# ascii-image-converter draws the logo on the nvim dashboard; it must match the host CPU.
+# (A platform-specific binary like this must never be committed — get the right one here.)
+if [[ $DISTRO == macos ]]; then
+  AIC_PLAT=macOS; AIC_ARCH=$AMD_ARCH
+else
+  AIC_PLAT=Linux
+  case $(uname -m) in
+    x86_64|amd64)  AIC_ARCH=amd64 ;;
+    aarch64|arm64) AIC_ARCH=arm64 ;;
+    *)             AIC_ARCH="" ;;
+  esac
+fi
+if [[ -n $AIC_ARCH ]]; then
+  tag=$(gh_latest TheZoraiz/ascii-image-converter) \
+    && fetch_bin "https://github.com/TheZoraiz/ascii-image-converter/releases/download/$tag/ascii-image-converter_${AIC_PLAT}_${AIC_ARCH}_64bit.tar.gz" ascii-image-converter \
+    || warn "ascii-image-converter"
+else
+  warn "ascii-image-converter: no build for this architecture"
+fi
+
 # ---------------------------------------------------------------- 3. repo + links
 step "Getting the dotfiles"
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd || true)
@@ -438,22 +458,22 @@ info "zsh plugins"
 
 if ((GUI)); then
   tmp=$(mktemp -d)
-  if curl -fsSL -o "$tmp/Hack.zip" https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Hack.zip; then
+  if curl -fsSL -o "$tmp/JetBrainsMono.zip" https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip; then
     if [[ $DISTRO == macos ]]; then
-      font_dir="$HOME/Library/Fonts/HackNerdFont"
+      font_dir="$HOME/Library/Fonts/JetBrainsMono"
       mkdir -p "$font_dir"
-      quiet unzip -q -o "$tmp/Hack.zip" -d "$tmp/font"
+      quiet unzip -q -o "$tmp/JetBrainsMono.zip" -d "$tmp/font"
       cp -f "$tmp"/font/*.[tT][tT][fF] "$font_dir/" 2>/dev/null || true
-      info "Hack Nerd Font"
+      info "JetBrains Mono Nerd Font"
     else
-      font_dir="$HOME/.local/share/fonts/HackNerdFont"
+      font_dir="$HOME/.local/share/fonts/JetBrainsMono"
       if [[ ! -d $font_dir ]]; then
-        mkdir -p "$font_dir" && unzip -q -o "$tmp/Hack.zip" -d "$font_dir" && fc-cache -f "$font_dir" >/dev/null \
-          && info "Hack Nerd Font"
+        mkdir -p "$font_dir" && unzip -q -o "$tmp/JetBrainsMono.zip" -d "$font_dir" && fc-cache -f "$font_dir" >/dev/null \
+          && info "JetBrains Mono Nerd Font"
       fi
     fi
   else
-    warn "couldn't install the Hack Nerd Font"
+    warn "couldn't install the JetBrains Mono Nerd Font"
   fi
   rm -rf "$tmp"
 
