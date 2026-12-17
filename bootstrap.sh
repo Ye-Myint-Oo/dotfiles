@@ -290,8 +290,6 @@ if [[ $DISTRO == macos ]]; then
     build_tmux && info "tmux" || warn "tmux build failed; 'brew install tmux' is an easy fallback"
   fi
 
-  # podman needs a VM on macOS; there is no plain-binary install, so leave it out.
-  info "skipping podman (use Docker Desktop/OrbStack, or 'brew install podman' if you want it)"
   info "zsh, git, gh, neovim, tmux, fzf, zoxide, bat, ripgrep, fd, lazygit, lsd"
 
 elif [[ $DISTRO == fedora ]]; then
