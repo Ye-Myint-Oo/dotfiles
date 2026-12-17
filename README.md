@@ -1,16 +1,18 @@
 # dotfiles
 This repository contains my personal configuration files and scripts for optimizing my development environment. Includes settings for Bash, Vim, ZSH, and more. Easily back up, synchronize, and customize your environment.
 
-## One command (Fedora and Ubuntu)
+## One command (macOS, Fedora and Ubuntu)
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/CodeOpsHQ/dotfiles/main/bootstrap.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/Ye-Myint-Oo/dotfiles/main/bootstrap.sh)
 ```
 
 Read [`bootstrap.sh`](bootstrap.sh) before you run it. It:
 
 1. **backs up** every config it's about to replace to `~/.dotfiles-backup/<date>/` (nothing is deleted),
-2. installs the tools with `dnf` (Fedora) or `apt` (Ubuntu): zsh, git, gh, neovim, tmux, fzf, zoxide, bat, ripgrep, fd, lazygit, podman (and Ghostty + the Hack Nerd Font on a desktop),
+2. installs the tools:
+   - macOS: straight from GitHub releases into `~/.local` — **no Homebrew required** (macOS is UNIX; brew is just an optional extra). It installs the Xcode Command Line Tools, then zsh, git, gh, neovim, tmux, fzf, zoxide, bat, ripgrep, fd, lazygit, lsd (and Ghostty + the Hack Nerd Font).
+   - Fedora (`dnf`) / Ubuntu (`apt`): zsh, git, gh, neovim, tmux, fzf, zoxide, bat, ripgrep, fd, lazygit, podman (and Ghostty + the Hack Nerd Font on a desktop),
 3. clones this repo to `~/dotfiles` and links the dev configs (zsh, nvim, tmux, ghostty, kitty, lazygit, yazi, the prompts),
 4. asks which **prompt** you want. All three look exactly the same:
    - **Powerlevel10k** (my prompt; on [very limited support](https://github.com/romkatv/powerlevel10k): no new features, most bugs won't be fixed)
@@ -28,7 +30,7 @@ Switch prompts later: `echo starship > ~/.local/state/dotfiles/prompt` (or `powe
 You need Git, fzf, Stow and zsh.
 
 ```bash
-git clone https://github.com/codeopshq/dotfiles.git
+git clone https://github.com/Ye-Myint-Oo/dotfiles.git
 cd dotfiles
 stow .
 ```
@@ -40,6 +42,10 @@ The desktop configs also need: `sway`, `waybar`, `rofi` (the Wayland build; on o
 ## Contributing
 
 If you have any suggestions or find any bugs, please open an issue or pull request on GitHub.
+
+## Credits
+
+This repository is a fork of [CodeOpsHQ/dotfiles](https://github.com/CodeOpsHQ/dotfiles), created and maintained by the CodeOps HQ team. All credit for the original configuration files, the [`bootstrap.sh`](bootstrap.sh) script, and the Sway/Waybar/Rofi desktop setup goes to them. This fork adds full automatic macOS installation without Homebrew.
 
 ## License
 
