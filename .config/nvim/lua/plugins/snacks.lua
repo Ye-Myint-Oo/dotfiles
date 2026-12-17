@@ -23,16 +23,6 @@ return {
         { section = 'recent_files', icon = ' ', title = 'Recent Files', cwd = true, indent = 3, padding = 2 },
         -- { icon = " ", title = "Projects", section = "projects", indent = 3, padding = 2 },
         { section = "startup" },
-        { pane = 2, padding = 2 },
-        {
-          pane = 2,
-          section = "terminal",
-          -- cmd = "~/.config/nvim/img/ascii-image-converter ~/.config/nvim/img/CodeOpsHQLogoWithLightBackgraung.jpg -c -b --dither",
-          cmd = "if command -v ascii-image-converter >/dev/null 2>&1; then ascii-image-converter ~/.config/nvim/img/logo.jpg -c -b --dither -d 40,30; fi",
-          random = 10,
-          indent = 4,
-          height = 30,
-        }
       },
     },
     -- explorer = { enabled = true },

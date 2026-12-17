@@ -327,26 +327,6 @@ else
   info "zsh, git, gh, neovim, tmux, fzf, zoxide, bat, ripgrep, fd, lazygit, podman"
 fi
 
-# ascii-image-converter draws the logo on the nvim dashboard; it must match the host CPU.
-# (A platform-specific binary like this must never be committed — get the right one here.)
-if [[ $DISTRO == macos ]]; then
-  AIC_PLAT=macOS; AIC_ARCH=$AMD_ARCH
-else
-  AIC_PLAT=Linux
-  case $(uname -m) in
-    x86_64|amd64)  AIC_ARCH=amd64 ;;
-    aarch64|arm64) AIC_ARCH=arm64 ;;
-    *)             AIC_ARCH="" ;;
-  esac
-fi
-if [[ -n $AIC_ARCH ]]; then
-  tag=$(gh_latest TheZoraiz/ascii-image-converter) \
-    && fetch_bin "https://github.com/TheZoraiz/ascii-image-converter/releases/download/$tag/ascii-image-converter_${AIC_PLAT}_${AIC_ARCH}_64bit.tar.gz" ascii-image-converter \
-    || warn "ascii-image-converter"
-else
-  warn "ascii-image-converter: no build for this architecture"
-fi
-
 # ---------------------------------------------------------------- 3. repo + links
 step "Getting the dotfiles"
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd || true)
