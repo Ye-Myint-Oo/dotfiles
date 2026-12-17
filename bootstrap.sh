@@ -38,7 +38,6 @@ BINDIR="$HOME/.local/bin"
 OPT_ROOT="$HOME/.local/opt"
 
 # The dev-environment configs this script manages (paths relative to $HOME and to the repo).
-# The desktop configs in the repo (sway, waybar, rofi…) are not touched.
 LINKS=(
   .zshrc
   .p10k.zsh

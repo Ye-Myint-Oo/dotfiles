@@ -35,40 +35,24 @@ cd dotfiles
 stow .
 ```
 
-This links everything, including the desktop configs (Sway, Waybar, Rofi).
-
-The desktop configs also need: `sway`, `waybar`, `rofi` (the Wayland build; on older Ubuntu/Fedora it is the `rofi-wayland` package), `dunst`, `jq` (the notification center), `swaylock`, `swayidle`, Font Awesome 7 (Waybar and Rofi icons) and, optionally, `playerctl` (the power menu pauses media before suspend).
+This links everything (zsh, nvim, tmux, ghostty, kitty, lazygit, yazi and the prompts) into `~`.
 
 ## What's inside `.config/`
 
-`bootstrap.sh` only links the **dev-environment** configs. The Linux **desktop** configs (Sway, Waybar, Rofi…) are left untouched by the installer and are only applied with `stow .`.
+Every entry below is linked into `~` automatically by `bootstrap.sh` on macOS, Fedora and Ubuntu.
 
-| Path | Purpose | Auto-installed by `bootstrap.sh`? |
-| --- | --- | --- |
-| `.zshrc`, `.p10k.zsh` (repo root) | Zsh shell config + Powerlevel10k prompt | ✅ Yes |
-| `.config/zsh` | Prompt + syntax-highlighting theme files sourced by `.zshrc` | ✅ Yes |
-| `.config/starship` | Starship prompt theme (`starship.toml`) | ✅ Yes |
-| `.config/oh-my-posh` | Oh My Posh prompt theme (`.omp.toml`) | ✅ Yes |
-| `.config/nvim` | Neovim config (Lua + lazy.nvim plugins) | ✅ Yes |
-| `.config/tmux/tmux.conf` | Tmux config | ✅ Yes |
-| `.config/ghostty` | Ghostty terminal — config + custom themes | ✅ Yes |
-| `.config/kitty` | Kitty terminal config | ✅ Yes |
-| `.config/lazygit` | Lazygit UI config | ✅ Yes |
-| `.config/yazi` | Yazi file manager config | ✅ Yes |
-| `.config/alias` | Zsh aliases (⚠️ not sourced by `.zshrc`) | ❌ No |
-| `.config/sway` | Sway window manager (Linux Wayland) | ❌ No |
-| `.config/waybar` | Waybar status bar (Linux) | ❌ No |
-| `.config/waybar_1` | Alternate Waybar theme (⚠️ unused) | ❌ No |
-| `.config/rofi` | Rofi launcher / powermenu / notification center (Linux) | ❌ No |
-| `.config/dunst` | Dunst notification daemon (Linux) | ❌ No |
-| `.config/swaylock` | Swaylock lock screen (Linux) | ❌ No |
-| `.config/backgrounds` | Wallpapers for the Sway desktop (Linux) | ❌ No |
-
-Notes:
-
-- **✅ Yes** = linked into `~` by `bootstrap.sh` on every platform (macOS, Fedora, Ubuntu).
-- **❌ No** = part of the Sway/Wayland desktop stack — Linux-only, installed only via `stow .`.
-- **`.config/alias`** and **`.config/waybar_1`** aren't referenced by anything right now (the first isn't sourced by `.zshrc`, the second isn't referenced by Sway), so they're safe candidates to remove when you tidy up.
+| Path | Purpose |
+| --- | --- |
+| `.zshrc`, `.p10k.zsh` (repo root) | Zsh shell config + Powerlevel10k prompt |
+| `.config/zsh` | Prompt + syntax-highlighting theme files sourced by `.zshrc` |
+| `.config/starship` | Starship prompt theme (`starship.toml`) |
+| `.config/oh-my-posh` | Oh My Posh prompt theme (`.omp.toml`) |
+| `.config/nvim` | Neovim config (Lua + lazy.nvim plugins) |
+| `.config/tmux/tmux.conf` | Tmux config |
+| `.config/ghostty` | Ghostty terminal — config + custom themes |
+| `.config/kitty` | Kitty terminal config |
+| `.config/lazygit` | Lazygit UI config |
+| `.config/yazi` | Yazi file manager config |
 
 ## Contributing
 
@@ -76,7 +60,7 @@ If you have any suggestions or find any bugs, please open an issue or pull reque
 
 ## Credits
 
-This repository is a fork of [CodeOpsHQ/dotfiles](https://github.com/CodeOpsHQ/dotfiles), created and maintained by the CodeOps HQ team. All credit for the original configuration files, the [`bootstrap.sh`](bootstrap.sh) script, and the Sway/Waybar/Rofi desktop setup goes to them. This fork adds full automatic macOS installation without Homebrew.
+This repository is a fork of [CodeOpsHQ/dotfiles](https://github.com/CodeOpsHQ/dotfiles), created and maintained by the CodeOps HQ team. All credit for the original configuration files and the [`bootstrap.sh`](bootstrap.sh) script goes to them. This fork adds full automatic macOS installation without Homebrew.
 
 ## License
 
